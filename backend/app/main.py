@@ -21,7 +21,9 @@ app.add_middleware(
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:8000",
-        "https://career-prep-ai-two.vercel.app"
+        "https://frontend-next-rouge-iota.vercel.app",
+        "https://skillmind-ai-three.vercel.app",
+        "https://career-prep-ai-two.vercel.app",
     ] + settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
@@ -38,4 +40,12 @@ app.include_router(export_router)
 
 @app.get("/")
 def read_root():
-    return {"status": "ok", "message": "SkillMind AI API is running"}
+    return {
+        "status": "ok",
+        "message": "SkillMind AI API is running",
+        "config": {
+            "supabase_url": bool(settings.SUPABASE_URL),
+            "supabase_key": bool(settings.SUPABASE_KEY),
+            "supabase_service_key": bool(settings.SUPABASE_SERVICE_KEY),
+        },
+    }

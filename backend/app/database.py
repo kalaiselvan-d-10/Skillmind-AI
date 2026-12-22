@@ -1,13 +1,31 @@
 from typing import Optional
+from fastapi import HTTPException
 from supabase import create_client, Client
 from app.config import settings
 
 _client: Optional[Client] = None
 
 
+def _validate_supabase_config() -> None:
+    missing = [
+        name
+        for name, value in (
+            ("SUPABASE_URL", settings.SUPABASE_URL),
+            ("SUPABASE_SERVICE_KEY", settings.SUPABASE_SERVICE_KEY),
+        )
+        if not value
+    ]
+    if missing:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Missing backend environment variable: {', '.join(missing)}",
+        )
+
+
 def get_supabase() -> Client:
     """Get or create the Supabase client instance."""
     global _client
+    _validate_supabase_config()
     if _client is None:
         _client = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
     return _client
@@ -15,4 +33,5 @@ def get_supabase() -> Client:
 
 def get_admin_supabase() -> Client:
     """Get a Supabase client with service role (admin) privileges."""
+    _validate_supabase_config()
     return create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
