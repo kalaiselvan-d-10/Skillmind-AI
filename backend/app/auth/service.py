@@ -42,9 +42,17 @@ def signup_user(email: str, password: str, full_name: str) -> dict:
     db = get_admin_supabase()
 
     # Check if user already exists
-    existing = db.table("profiles").select("id").eq("email", email).execute()
-    if existing.data:
-        raise HTTPException(status_code=400, detail="Email already registered")
+    try:
+        existing = db.table("profiles").select("id").eq("email", email).execute()
+        if existing.data:
+            raise HTTPException(status_code=400, detail="Email already registered")
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Supabase profile lookup failed: {str(e)}",
+        )
 
     # Create user in Supabase Auth
     try:
