@@ -27,11 +27,23 @@ def get_supabase() -> Client:
     global _client
     _validate_supabase_config()
     if _client is None:
-        _client = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
+        try:
+            _client = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Supabase client initialization failed: {str(exc)}",
+            )
     return _client
 
 
 def get_admin_supabase() -> Client:
     """Get a Supabase client with service role (admin) privileges."""
     _validate_supabase_config()
-    return create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
+    try:
+        return create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Supabase admin client initialization failed: {str(exc)}",
+        )
