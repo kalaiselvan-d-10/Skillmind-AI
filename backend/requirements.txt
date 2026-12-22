@@ -6,7 +6,7 @@ uvicorn[standard]==0.30.0
 python-multipart==0.0.9
 
 # Supabase
-supabase==2.9.1
+supabase==2.34.3
 
 # Auth
 python-jose[cryptography]==3.3.0

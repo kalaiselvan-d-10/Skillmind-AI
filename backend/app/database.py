@@ -6,15 +6,18 @@ from app.config import settings
 _client: Optional[Client] = None
 
 
-def _validate_supabase_config() -> None:
-    missing = [
-        name
-        for name, value in (
-            ("SUPABASE_URL", settings.SUPABASE_URL),
-            ("SUPABASE_SERVICE_KEY", settings.SUPABASE_SERVICE_KEY),
-        )
-        if not value
-    ]
+def _validate_supabase_config(admin: bool = False) -> None:
+    required = (
+        ("SUPABASE_URL", settings.SUPABASE_URL),
+        (
+            "SUPABASE_SERVICE_KEY",
+            settings.SUPABASE_SERVICE_KEY,
+        ) if admin else (
+            "SUPABASE_KEY",
+            settings.SUPABASE_KEY,
+        ),
+    )
+    missing = [name for name, value in required if not value]
     if missing:
         raise HTTPException(
             status_code=500,
@@ -28,7 +31,7 @@ def get_supabase() -> Client:
     _validate_supabase_config()
     if _client is None:
         try:
-            _client = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
+            _client = create_client(settings.SUPABASE_URL, settings.SUPABASE_KEY)
         except Exception as exc:
             raise HTTPException(
                 status_code=500,
@@ -39,7 +42,7 @@ def get_supabase() -> Client:
 
 def get_admin_supabase() -> Client:
     """Get a Supabase client with service role (admin) privileges."""
-    _validate_supabase_config()
+    _validate_supabase_config(admin=True)
     try:
         return create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
     except Exception as exc:
