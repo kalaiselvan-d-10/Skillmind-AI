@@ -44,7 +44,7 @@ export default function FeaturesPage() {
       </main>
       
       <footer className="relative z-10 py-8 border-t border-[var(--color-border)] bg-[var(--color-background)] text-center mt-auto">
-        <p className="text-[var(--color-muted)] text-sm">© {new Date().getFullYear()} Career Prep AI. All rights reserved.</p>
+        <p className="text-[var(--color-muted)] text-sm">© {new Date().getFullYear()} SkillMind AI. All rights reserved.</p>
       </footer>
     </div>
   );

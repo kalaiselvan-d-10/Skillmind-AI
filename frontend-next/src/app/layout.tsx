@@ -3,7 +3,7 @@ import './globals.css';
 import ClientLayoutWrapper from '@/components/layout/ClientLayoutWrapper';
 
 export const metadata: Metadata = {
-  title: 'CareerPrepAI - Professional Assessment',
+  title: 'SkillMind AI - Professional Assessment',
   description: 'AI-driven career preparation and mock interviews.',
 };
 

@@ -18,7 +18,7 @@ export function PublicNav() {
     <header className="relative z-10 flex items-center justify-between px-8 py-6 max-w-7xl mx-auto w-full">
       <Link href="/" className="flex items-center gap-2">
         <Briefcase className="w-6 h-6 text-[var(--color-accent)]" />
-        <span className="text-xl font-bold text-[var(--color-foreground)] tracking-tight">Career Prep AI</span>
+        <span className="text-xl font-bold text-[var(--color-foreground)] tracking-tight">SkillMind AI</span>
       </Link>
       
       <nav className="hidden md:flex items-center gap-8">

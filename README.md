@@ -1,6 +1,6 @@
-# Career Prep AI
+# SkillMind AI
 
-Career Prep AI is a full-stack, AI-powered platform designed to help job seekers identify skill gaps and prepare for interviews. Users can upload their resume and target a specific role or custom Job Description. The platform then uses a comprehensive Machine Learning pipeline to parse the resume, compute skill gaps via semantic matching, generate tailored interview questions, and build a personalized learning roadmap.
+SkillMind AI is a full-stack, AI-powered platform designed to help job seekers identify skill gaps and prepare for interviews. Users can upload their resume and target a specific role or custom Job Description. The platform then uses a comprehensive Machine Learning pipeline to parse the resume, compute skill gaps via semantic matching, generate tailored interview questions, and build a personalized learning roadmap.
 
 ![Dashboard Preview](https://via.placeholder.com/1000x500?text=Career+Prep+AI+Dashboard)
 

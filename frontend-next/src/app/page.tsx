@@ -52,7 +52,7 @@ export default function LandingPage() {
           
           <div className="flex items-center gap-6 text-sm text-[var(--color-muted)] font-medium">
             <Link href="#" className="flex items-center gap-1.5 hover:text-[var(--color-foreground)] transition-colors">
-              <PlayCircle className="w-4 h-4" /> What is Career Prep AI?
+              <PlayCircle className="w-4 h-4" /> What is SkillMind AI?
             </Link>
             <Link href="#" className="flex items-center gap-1.5 hover:text-[var(--color-foreground)] transition-colors">
               <Activity className="w-4 h-4" /> View Success Rates

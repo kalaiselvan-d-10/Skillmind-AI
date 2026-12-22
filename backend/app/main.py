@@ -9,7 +9,7 @@ from app.progress.router import router as progress_router
 from app.export.router import router as export_router
 
 app = FastAPI(
-    title="Career Prep AI API",
+    title="SkillMind AI API",
     description="Backend for the AI-powered career preparation assistant.",
     version="1.0.0",
 )
@@ -38,4 +38,4 @@ app.include_router(export_router)
 
 @app.get("/")
 def read_root():
-    return {"status": "ok", "message": "Career Prep AI API is running"}
+    return {"status": "ok", "message": "SkillMind AI API is running"}

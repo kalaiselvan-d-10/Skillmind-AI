@@ -45,7 +45,7 @@ def generate_pdf_report(assessment_id: str, user_id: str) -> io.BytesIO:
     elements = []
     
     # ─── Cover Page / Summary ───
-    elements.append(Paragraph("Career Prep AI", subtitle_style))
+    elements.append(Paragraph("SkillMind AI", subtitle_style))
     elements.append(Paragraph("Personalized Career Assessment Report", title_style))
     elements.append(Spacer(1, 20))
     
